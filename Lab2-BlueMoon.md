@@ -19,7 +19,7 @@ Tools: Netdiscover, Nmap, Gobuster, Hydra, FTP, SSH, Docker
 
 ## **2. Reconnaissance**
 ### *2.1 Checking the Kali Linux IP Address*
-<img width="941" height="409" alt="image" src="https://github.com/user-attachments/assets/32c227d2-a8d0-42b1-b948-52518ec00896" />\ <br>
+<img width="941" height="409" alt="image" src="https://github.com/user-attachments/assets/32c227d2-a8d0-42b1-b948-52518ec00896" /> <br>
 The first step was to check the IP address of my Kali Linux machine by using the 'ip a' command. This shows the network interfaces and their assigned IP addresses. The screenshot shows that the assigned IP address is 192.168.56.102. This was to identify the IP address of the attacker.
 
 ### *2.2 Other Devices on Network*

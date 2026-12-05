@@ -48,7 +48,7 @@ Port - 80, Service - HTTP
 I did this scan to identify which services were accessible and options for entry points for enumeration. The scan also gave more information to confirm the target was indeed BlueMoon.
 
 ### *3.2 Target Website* <br>
-<img width="780" height="683" alt="image" src="https://github.com/user-attachments/assets/00dea4fa-e689-4f84-9aa4-54c2f525f165" />
+<img width="780" height="683" alt="image" src="https://github.com/user-attachments/assets/00dea4fa-e689-4f84-9aa4-54c2f525f165" /> <br>
 When I found out that port 80 was open, I input the target IP address through Firefox in Kali Linux. A website had popped up with a "Welcome" title. It then said "Are you ready to play?" with an image showing "The Game Begins". This confirms that a web server was used and running on the target machine. I later inspected the website in case any hidden information was able to be identified, but I could not find anything.
 
 ### *3.3 Using Gobuster*

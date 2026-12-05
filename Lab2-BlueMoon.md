@@ -32,18 +32,18 @@ During further scanning, 192.168.56.101 was identified as the BlueMoon target ma
 
 ## **3. Scanning and Enumeration**
 ### *3.1 Scanning for Open Ports and Services*
-<img width="1143" height="523" alt="image" src="https://github.com/user-attachments/assets/ffc2cca0-4ffd-44fb-8d2d-7b1a74aa4b6b" />
+<img width="1143" height="523" alt="image" src="https://github.com/user-attachments/assets/ffc2cca0-4ffd-44fb-8d2d-7b1a74aa4b6b" /> <br>
 After I had identified the target's IP address, I then used Nmap scanning to find and identify any open ports and running services on the machine.
 For the command that was used:
-`-sC`: It runs Nmap's defaults to gather more information.
-`-sV`: Detects what versions of the services are running on the open ports.
-`-Pn`: Skips the host discovery and will treat the target as online.
-`-vv`: Shows more information regarding the scanning.
+- `-sC`: **It runs Nmap's defaults to gather more information.**
+- `-sV`: **Detects what versions of the services are running on the open ports.**
+- `-Pn`: **Skips the host discovery and will treat the target as online.**
+- `-vv`: **Shows more information regarding the scanning.**
 
 Once the scan was completed, it had identified 3 open ports:
-Port - 21, Service - FTP
-Port - 22, Service - SSH
-Port - 80, Service - HTTP
+- **Port - 21, Service - FTP**
+- **Port - 22, Service - SSH**
+- **Port - 80, Service - HTTP**
 
 I did this scan to identify which services were accessible and options for entry points for enumeration. The scan also gave more information to confirm the target was indeed BlueMoon.
 

@@ -82,12 +82,12 @@ For p_lists.txt, it contained possible passwords. <br>
 I had obtained a possible username and potential password within the list I obtained.
 
 ### *4.2 Cracking Robin's SSH Password*
-<img width="1000" height="215" alt="image" src="https://github.com/user-attachments/assets/4c1ecfd5-3f6a-4784-98aa-03b6c5d1a46e" />
+<img width="1000" height="215" alt="image" src="https://github.com/user-attachments/assets/4c1ecfd5-3f6a-4784-98aa-03b6c5d1a46e" /> <br>
 After identifying the possible username and password, I used Hydra to test the listed passwords against the target's SSH service. Hydra tested the passwords until it identified a valid password for the account.
 The command that I used:
 - `-l robin`: **It specifies the username to test.**
 - `-P p_lists.txt`: **It specifies the file containing the possible passwords.**
-- `ssh://192/168.56.101`:**It specifies the target SSH service.**
+- `ssh://192/168.56.101`: **It specifies the target SSH service.**
 
 This itself shows how weak and vulnerable passwords can be discovered by an attacker once they have a list of possible passwords. The password that was identified was 'k4rv3ndh4nh4ck3r'.
 

@@ -92,7 +92,7 @@ ssh://192/168.56.101: It specifies the target SSH service.
 This itself shows how weak and vulnerable passwords can be discovered by an attacker once they have a list of possible passwords. The password that was identified was 'k4rv3ndh4nh4ck3r'.
 
 ### *4.3 First Flag* <br>
-<img width="914" height="586" alt="image" src="https://github.com/user-attachments/assets/9a75e83e-94cd-4997-9cdd-82181105b93d" />
+<img width="914" height="586" alt="image" src="https://github.com/user-attachments/assets/9a75e83e-94cd-4997-9cdd-82181105b93d" /> <br>
 After getting the valid credentials for SSH, I had connected to the BlueMoon machine using SSH. It provides more secure remote access using the command-line interface. Using robin to successfully log in as robin, I then searched for available directories and files. I found a file named user1.txt and displayed its contents using the 'cat' command. The file had then revealed the first flag. 
 
 ## 5. Privilege Escalation

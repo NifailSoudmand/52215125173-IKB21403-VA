@@ -57,7 +57,9 @@ Gobuster tests with a list of the most used directory and file names against web
 
 After discovering the hidden_text directory, I opened it again in Firefox through Kali Linux. A webpage popped up.
 <img width="723" height="324" alt="image" src="https://github.com/user-attachments/assets/80f4fb91-8fac-4e8c-99c6-cb207a1d185d" /> <br>
-I noticed the "Thank You..." was in blue font colour and clicked on it, to be then redirected to a QR code. I scanned the QR Code and discovered a script that had contained FTP connection information. 
+
+I noticed the "Thank You..." was in blue font colour and clicked on it, to be then redirected to a QR code. I scanned the QR Code and discovered a script that had contained FTP connection information. <br>
+
 <img width="313" height="317" alt="image" src="https://github.com/user-attachments/assets/fe1d828e-7382-4a2e-be32-73ea591712bc" /> <br>
 The information had included the FTP server address, the username and password. This allows me to begin the FTP enumeration stage.
 

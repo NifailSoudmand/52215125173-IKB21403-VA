@@ -40,7 +40,6 @@ Both virtual machines were connected using a VirtualBox Host-only network, allow
 
 ```bash
 nbtscan 192.168.56.103
----
 
 ### 3.2 Fast Nmap Scan – Challenge 2
 

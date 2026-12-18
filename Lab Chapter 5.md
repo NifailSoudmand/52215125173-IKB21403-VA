@@ -18,7 +18,8 @@ The activities were performed in a controlled virtual lab environment using Kali
 - **IP Address:** `192.168.56.103`
 - **Purpose:** Vulnerable target machine used for enumeration.
 
-<!-- INSERT SCREENSHOT: Metasploitable 2 running in VirtualBox -->
+<img width="736" height="422" alt="image" src="https://github.com/user-attachments/assets/e5a196b4-4d0c-48f3-84fd-096329bc19d9" />
+
 
 ### Attacker Machine – Kali Linux
 
@@ -26,7 +27,8 @@ The activities were performed in a controlled virtual lab environment using Kali
 - **IP Address:** `192.168.56.102`
 - **Tools Used:** Nmap, nbtscan, Netcat, FTP, Enum4linux and rpcinfo.
 
-<!-- INSERT SCREENSHOT: Kali Linux running in VirtualBox -->
+<img width="955" height="435" alt="image" src="https://github.com/user-attachments/assets/a03bbe66-acc3-4002-b651-ab9100e06409" />
+
 
 Both virtual machines were connected using a VirtualBox Host-only network, allowing them to communicate within the same network.
 
@@ -39,6 +41,9 @@ Both virtual machines were connected using a VirtualBox Host-only network, allow
 **Command used:**
 
 `nbtscan 192.168.56.103`
+
+<img width="702" height="130" alt="image" src="https://github.com/user-attachments/assets/e592bfb0-74e3-4c83-b142-d7cbb2f40d32" />
+
 
 ### 3.2 Fast Nmap Scan – Challenge 2
 
@@ -78,7 +83,8 @@ The scan showed that the target has many open ports and network services. This i
 
 **Limitation:** The `-F` option performs a fast scan of the 100 most common TCP ports. Therefore, it does not check every possible port or identify detailed software versions.
 
-<!-- INSERT SCREENSHOT 2: Fast Nmap scan showing the open ports -->
+<img width="912" height="462" alt="image" src="https://github.com/user-attachments/assets/19c4aac9-40ee-4120-8dc0-112681e7da1b" />
+
 
 ---
 
@@ -106,7 +112,8 @@ The TTL value of 64 commonly indicates a Linux or Unix-based operating system.
 
 **Limitation:** TTL is only an estimate because different operating systems can use similar default TTL values. It cannot confirm the operating system by itself.
 
-<!-- INSERT SCREENSHOT 3: Ping results showing TTL 64 and 0% packet loss -->
+<img width="590" height="190" alt="image" src="https://github.com/user-attachments/assets/dd0763ec-b887-4c0a-a0ec-fce121c6bea2" />
+
 
 ---
 
@@ -130,7 +137,8 @@ This identified the FTP service as vsFTPd version 2.3.4.
 
 **Limitation:** The banner does not independently confirm that the software version is accurate because service banners can be modified or hidden.
 
-<!-- INSERT SCREENSHOT 4: Netcat connection showing the FTP banner -->
+<img width="235" height="46" alt="image" src="https://github.com/user-attachments/assets/ccef860a-ea6c-4fdc-91dd-7e5647f18d85" />
+
 
 ---
 
@@ -160,7 +168,8 @@ Additional information included:
 
 **Limitation:** Although anonymous login was successful, the directory listing was empty. This test did not confirm whether files could be uploaded, modified or deleted.
 
-<!-- INSERT SCREENSHOT 5: Successful anonymous FTP login and directory listing -->
+<img width="498" height="326" alt="image" src="https://github.com/user-attachments/assets/71489106-73f9-4213-ab90-ab13bfc5f769" />
+
 
 ---
 
@@ -201,9 +210,11 @@ The output also indicated that many system accounts were disabled.
 
 **Limitation:** Discovering an account does not mean that it can be accessed. The enumeration results also showed that many accounts were disabled.
 
-<!-- INSERT SCREENSHOT 6: SMB OS discovery results -->
+<img width="606" height="332" alt="image" src="https://github.com/user-attachments/assets/b1ac11f8-8631-4306-831b-5921b293ee07" />
 
-<!-- INSERT SCREENSHOT 7: SMB user enumeration results -->
+
+<img width="903" height="880" alt="image" src="https://github.com/user-attachments/assets/cee6e6ab-b9a0-406e-a349-1e088bcd1692" />
+
 
 ---
 
@@ -244,11 +255,19 @@ The most important result was that the server allowed a connection using an empt
 
 **Limitation:** Not every share was accessible. The scan did not confirm write permissions or prove that the discovered user accounts could be used to log in. The OS information retrieval through smbclient also failed, although another method successfully returned server information.
 
-<!-- INSERT SCREENSHOT 8: Enum4linux null session and workgroup information -->
+<img width="917" height="720" alt="image" src="https://github.com/user-attachments/assets/2adc383e-5d4a-47c6-b463-cbc33c53c312" />
 
-<!-- INSERT SCREENSHOT 9: Enum4linux user enumeration -->
+<img width="862" height="842" alt="image" src="https://github.com/user-attachments/assets/f77ff056-384c-4149-aa15-3eeadca654fa" />
 
-<!-- INSERT SCREENSHOT 10: Enum4linux SMB share enumeration -->
+<img width="511" height="536" alt="image" src="https://github.com/user-attachments/assets/1e0aafb7-f62c-456e-bb79-eb9d9d322e38" />
+
+<img width="892" height="582" alt="image" src="https://github.com/user-attachments/assets/1d5c5226-0dfa-48e6-9893-a7d5b3431aab" />
+
+<img width="901" height="632" alt="image" src="https://github.com/user-attachments/assets/3b33e37c-835a-45e1-b90d-beb925daa698" />
+
+<img width="793" height="302" alt="image" src="https://github.com/user-attachments/assets/a16582dc-8e27-4284-b627-480167c68409" />
+
+<img width="882" height="768" alt="image" src="https://github.com/user-attachments/assets/37cc2e20-284d-43fb-8959-672929c6d33f" />
 
 ---
 
@@ -289,15 +308,13 @@ The scan identified 23 open TCP ports and detected the following software:
 | 8009 | AJP13 | Apache JServ 1.3 |
 | 8180 | HTTP | Apache Tomcat/Coyote |
 
-**Interpretation:** Version detection revealed that the target was running several older service versions, including Apache 2.2.8, OpenSSH 4.7p1 and MySQL 5.0.51a. This information helps identify potentially outdated software and investigate known vulnerabilities.
+**Interpretation:** Version detection revealed that the target was running several older service versions, including Apache 2.2.8, OpenSSH 4.7p1, and MySQL 5.0.51a. This information helps identify potentially outdated software and investigate known vulnerabilities.
 
 The scan found 23 open ports, compared with 18 in the earlier fast scan. This is because the fast scan checks a smaller selection of common ports, while the version detection scan checks a larger default selection.
 
 **Limitation:** Nmap's version detection relies on service responses and fingerprint matching. The detected versions may not always be completely accurate, and identifying an older version does not automatically prove that it is vulnerable.
+<img width="878" height="547" alt="image" src="https://github.com/user-attachments/assets/bdc5f44f-0b7c-443f-992c-16df8818f9f4" />
 
-<!-- INSERT SCREENSHOT 11: Nmap version detection – first part -->
-
-<!-- INSERT SCREENSHOT 12: Nmap version detection – remaining results -->
 
 ---
 
@@ -321,7 +338,8 @@ I used Nmap with the `-O` option to identify the operating system of the target 
 
 **Limitation:** OS detection provides an estimate based on network responses. It does not confirm the exact kernel version, and the result can be affected by network configurations.
 
-<!-- INSERT SCREENSHOT 13: Nmap OS detection results -->
+<img width="796" height="612" alt="image" src="https://github.com/user-attachments/assets/25f52d3e-5c9b-49f4-9593-cb32e9d73a4a" />
+
 
 ---
 
@@ -351,7 +369,8 @@ The scan also identified multiple service versions. For example, NFS supported v
 
 **Limitation:** The command only identifies registered RPC services, their versions, protocols and ports. It does not confirm whether NFS shares are accessible or whether files can be read or modified.
 
-<!-- INSERT SCREENSHOT 14: RPC information showing the registered services and ports -->
+<img width="417" height="387" alt="image" src="https://github.com/user-attachments/assets/53572dc7-c72f-403f-b36d-00aff3234c4f" />
+
 
 ---
 

@@ -38,16 +38,14 @@ Both virtual machines were connected using a VirtualBox Host-only network, allow
 
 **Command used:**
 
-```bash
-nbtscan 192.168.56.103
+`nbtscan 192.168.56.103`
 
 ### 3.2 Fast Nmap Scan – Challenge 2
 
 **Command used:**
 
-```bash
-nmap -F 192.168.56.103
-```
+`nmap -F 192.168.56.103`
+
 
 Next, I used Nmap with the `-F` option to perform a fast scan of the target. This command checks the 100 most common TCP ports to identify which ports are open and what services are running.
 
@@ -88,9 +86,7 @@ The scan showed that the target has many open ports and network services. This i
 
 **Command used:**
 
-```bash
-ping -c 4 192.168.56.103
-```
+`ping -c 4 192.168.56.103`
 
 I used the `ping` command to check network connectivity between the attacker and target machines. The command sends ICMP packets to the target and measures whether it responds.
 
@@ -118,9 +114,7 @@ The TTL value of 64 commonly indicates a Linux or Unix-based operating system.
 
 **Command used:**
 
-```bash
-nc 192.168.56.103 21
-```
+`nc 192.168.56.103 21`
 
 I used Netcat (`nc`) to connect directly to port 21 of the target machine. FTP servers usually display a welcome banner when a connection is established. The banner can reveal the FTP software and its version.
 
@@ -128,9 +122,7 @@ I used Netcat (`nc`) to connect directly to port 21 of the target machine. FTP s
 
 The server returned:
 
-```text
-220 (vsFTPd 2.3.4)
-```
+`220 (vsFTPd 2.3.4)`
 
 This identified the FTP service as vsFTPd version 2.3.4.
 
@@ -146,9 +138,7 @@ This identified the FTP service as vsFTPd version 2.3.4.
 
 **Command used:**
 
-```bash
-ftp 192.168.56.103
-```
+`ftp 192.168.56.103`
 
 After identifying the FTP service, I tested whether the server allowed anonymous login. I entered `anonymous` as the username and pressed Enter without entering a password.
 
@@ -156,9 +146,7 @@ After identifying the FTP service, I tested whether the server allowed anonymous
 
 The FTP server returned:
 
-```text
-230 Login successful.
-```
+`230 Login successful.`
 
 Additional information included:
 
@@ -180,13 +168,9 @@ Additional information included:
 
 **Commands used:**
 
-```bash
-nmap --script smb-os-discovery -p445 192.168.56.103
-```
+`nmap --script smb-os-discovery -p445 192.168.56.103`
 
-```bash
-nmap --script smb-enum-users -p445 192.168.56.103
-```
+`nmap --script smb-enum-users -p445 192.168.56.103`
 
 I used Nmap's SMB scripts to gather information about the target's operating system, Samba version, computer name, domain and user accounts. SMB enumeration is useful for identifying information shared through the Server Message Block service.
 
@@ -227,9 +211,7 @@ The output also indicated that many system accounts were disabled.
 
 **Command used:**
 
-```bash
-enum4linux -a 192.168.56.103
-```
+`enum4linux -a 192.168.56.103`
 
 Next, I used Enum4linux to perform more detailed enumeration of the SMB service. This tool can collect information about workgroups, user accounts, operating systems and shared folders.
 
@@ -274,9 +256,7 @@ The most important result was that the server allowed a connection using an empt
 
 **Command used:**
 
-```bash
-nmap -sV 192.168.56.103
-```
+`nmap -sV 192.168.56.103`
 
 I used Nmap with the `-sV` option to identify the software and version numbers of services running on the target machine. Unlike the earlier fast scan, this scan attempts to identify the specific applications behind the open ports.
 
@@ -325,9 +305,7 @@ The scan found 23 open ports, compared with 18 in the earlier fast scan. This is
 
 **Command used:**
 
-```bash
-sudo nmap -O 192.168.56.103
-```
+`sudo nmap -O 192.168.56.103`
 
 I used Nmap with the `-O` option to identify the operating system of the target machine. This technique analyses the network responses from the target and compares them with known operating system fingerprints.
 
@@ -351,9 +329,7 @@ I used Nmap with the `-O` option to identify the operating system of the target 
 
 **Command used:**
 
-```bash
-rpcinfo -p 192.168.56.103
-```
+`rpcinfo -p 192.168.56.103`
 
 Finally, I used the `rpcinfo` command to identify the Remote Procedure Call (RPC) services registered on the target machine. RPC allows applications and services to communicate with other systems over a network.
 
